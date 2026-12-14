@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "talent-market-scout"
+version = "0.1.0"
+description = "Human-in-the-loop LangGraph agent that turns a hiring request into an evidence-backed talent market brief."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.3,<2",
+  "langgraph-checkpoint-sqlite>=3.2,<4",
+  "langchain>=1.6,<2",
+  "langchain-core>=1.9,<2",
+  # Model providers that work out of the box; the others are extras below.
+  "langchain-anthropic>=1.9,<2",
+  "langchain-openai>=1.8,<2",
+  "langchain-google-genai>=4.6,<5",
+  "httpx>=0.28",
+  "pydantic>=2.10,<3",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.50"]
+dev = ["pytest>=8", "ruff>=0.6"]
+# More model providers: pip install -e ".[groq]" etc., or ".[providers]" for all of them.
+mistral = ["langchain-mistralai>=1.2,<2"]
+groq = ["langchain-groq>=1.2,<2"]
+deepseek = ["langchain-deepseek>=1.2,<2"]
+xai = ["langchain-xai>=1.4,<2"]
+openrouter = ["langchain-openrouter>=0.3,<1"]
+ollama = ["langchain-ollama>=1.2,<2"]
+providers = ["talent-market-scout[mistral,groq,deepseek,xai,openrouter,ollama]"]
+
+[project.scripts]
+scout = "talent_scout.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["talent_scout*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = [".", "tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]

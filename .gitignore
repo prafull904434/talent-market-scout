@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local agent data (Adzuna response cache, checkpoints, long-term memory)
+.scout/
+outputs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# The assessment brief is confidential and must not be committed
+*.pdf
